@@ -6,19 +6,19 @@
   <title>Adil Khan (@adilkhan2300) — 3D Cyber Developer HUD</title>
   <style>
     :root {
-      --bg: #0B1011;
-      --card: rgba(16, 43, 42, 0.56);
-      --primary: #19D3C5;
-      --secondary: #0F766E;
-      --accent: #8B5CF6;
+      --bg: #030A06;
+      --card: rgba(6, 28, 15, 0.62);
+      --primary: #00FF41;
+      --secondary: #008F11;
+      --accent: #19D3C5;
       --text: #E5F7F5;
-      --muted: #8AB5B0;
-      --border: rgba(25, 211, 197, 0.28);
+      --muted: #7BC990;
+      --border: rgba(0, 255, 65, 0.28);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at 15% 15%, rgba(25,211,197,0.12), transparent 40%),
-                  radial-gradient(circle at 85% 20%, rgba(139,92,246,0.14), transparent 42%),
+      background: radial-gradient(circle at 18% 15%, rgba(0,255,65,0.10), transparent 42%),
+                  radial-gradient(circle at 82% 20%, rgba(0,143,17,0.14), transparent 45%),
                   var(--bg);
       color: var(--text);
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -77,7 +77,7 @@
       border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 0.78rem;
     }
     .ctrl-btn.active { border-color: var(--primary); color: var(--primary); }
-    canvas#cityCanvas { width: 100%; height: 440px; display: block; border-radius: 12px; cursor: grab; background: rgba(7, 11, 12, 0.75); }
+    canvas#cityCanvas { width: 100%; height: 460px; display: block; border-radius: 12px; cursor: grab; background: #020804; border: 1px solid rgba(0,255,65,0.22); }
     canvas#cityCanvas:active { cursor: grabbing; }
     #tooltip {
       position: absolute; pointer-events: none; display: none;
@@ -137,14 +137,16 @@
 
     <div class="section-head">
       <div>
-        <div class="eyebrow mono">ISOMETRIC_3D // DRAG TO ORBIT · SCROLL TO ZOOM</div>
+        <div class="eyebrow mono">MATRIX_TOP_VIEW // DRAG TO ORBIT · SCROLL TO ZOOM</div>
         <h2>The City I Built This Year</h2>
       </div>
       <div class="city-controls mono">
-        <button id="isoView" class="ctrl-btn active">Isometric View</button>
-        <button id="topView" class="ctrl-btn">Top View</button>
-        <button id="toggleAuto" class="ctrl-btn active">Auto-Orbit: ON</button>
-        <button id="resetCam" class="ctrl-btn">Reset Camera</button>
+        <button id="topView" class="ctrl-btn active">Top View</button>
+        <button id="nadirView" class="ctrl-btn">90° Overhead</button>
+        <button id="isoView" class="ctrl-btn">Isometric 3D</button>
+        <button id="toggleAuto" class="ctrl-btn">Auto-Orbit: OFF</button>
+        <button id="themeBtn" class="ctrl-btn active">Theme: Matrix</button>
+        <button id="resetCam" class="ctrl-btn">Reset</button>
       </div>
     </div>
 
@@ -230,21 +232,36 @@
       const canvas = document.getElementById("cityCanvas");
       const ctx = canvas.getContext("2d");
       const tooltip = document.getElementById("tooltip");
-      let yaw = -0.68, pitch = 0.58, zoom = 1.05, autoOrbit = true;
+      // Default to elevated Top View in Matrix color + Matrix rain background
+      let yaw = 0.0, pitch = 1.26, zoom = 1.38, autoOrbit = false, matrixTheme = true;
       let dragging = false, lx = 0, ly = 0, mx = -999, my = -999;
 
       const maxCount = Math.max(...daily.map(d => d.count), 1);
       const buildings = daily.map((d, idx) => {
         const col = Math.floor(idx / 7) - 26;
         const row = (idx % 7) - 3;
-        const h = d.count <= 0 ? 0.18 : 0.6 + Math.pow(Math.log1p(d.count) / Math.log1p(maxCount), 1.15) * 7.2;
+        const h = d.count <= 0 ? 0.2 : 0.7 + Math.pow(Math.log1p(d.count) / Math.log1p(maxCount), 1.15) * 7.8;
         return { col, row, h, ...d };
       });
+
+      // Matrix digital rain columns
+      const glyphs = "01アイウエオカキクケコサシスセソタチツテトナニヌネノ#$%&*+<>";
+      let rainDrops = [];
+      function initRain() {
+        const cols = Math.max(40, Math.floor(canvas.width / (18 * devicePixelRatio)));
+        rainDrops = Array.from({ length: cols }, (_, i) => ({
+          x: i * (canvas.width / cols),
+          y: Math.random() * canvas.height,
+          speed: (1.2 + Math.random() * 2.4) * devicePixelRatio,
+          len: 8 + Math.floor(Math.random() * 14)
+        }));
+      }
 
       function resize() {
         const rect = canvas.getBoundingClientRect();
         canvas.width = rect.width * devicePixelRatio;
         canvas.height = rect.height * devicePixelRatio;
+        initRain();
       }
       window.addEventListener("resize", resize);
       resize();
@@ -254,17 +271,25 @@
         const cp = Math.cos(pitch), sp = Math.sin(pitch);
         const x1 = x * cy - z * sy;
         const z1 = x * sy + z * cy;
-        const y2 = y * cp - z1 * sp;
-        const z2 = y * sp + z1 * cp;
-        const scale = (Math.min(canvas.width, canvas.height) * 0.022 * zoom) / (1 + z2 * 0.012);
+        const y2 = y * cp + z1 * sp;
+        const z2 = -y * sp + z1 * cp;
+        const scale = (Math.min(canvas.width, canvas.height) * 0.0255 * zoom) / (1 + z2 * 0.011);
         return {
           sx: canvas.width * 0.5 + x1 * scale,
-          sy: canvas.height * 0.62 - y2 * scale,
+          sy: canvas.height * 0.52 - y2 * scale,
           depth: z2
         };
       }
 
       function colors(count, lvl, hovered) {
+        if (matrixTheme) {
+          if (hovered) return ["#FFFFFF", "#00FF41", "#00C853"];
+          if (count <= 0) return ["#071A0D", "#041108", "#020A05"];
+          if (lvl === 1 || count <= 2) return ["#00A82D", "#007A1F", "#005214"];
+          if (lvl === 2 || count <= 5) return ["#00D93B", "#00A32B", "#006E1D"];
+          if (lvl === 3 || count <= 10) return ["#00FF41", "#00C433", "#008A22"];
+          return ["#B9FFCA", "#00FF41", "#009E2A"];
+        }
         if (hovered) return ["#E5F7F5", "#8B5CF6", "#19D3C5"];
         if (count <= 0) return ["#102828", "#0A1919", "#071212"];
         if (lvl === 1 || count <= 2) return ["#148A80", "#0F766E", "#0A4F4A"];
@@ -273,40 +298,110 @@
         return ["#A78BFA", "#19D3C5", "#0F766E"];
       }
 
+      function drawBackground() {
+        const bgGrad = ctx.createRadialGradient(
+          canvas.width * 0.5, canvas.height * 0.5, 20,
+          canvas.width * 0.5, canvas.height * 0.5, canvas.width * 0.7
+        );
+        if (matrixTheme) {
+          bgGrad.addColorStop(0, "#05190A");
+          bgGrad.addColorStop(1, "#010502");
+        } else {
+          bgGrad.addColorStop(0, "#0A2221");
+          bgGrad.addColorStop(1, "#050A0B");
+        }
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Matrix digital rain backdrop
+        const fontSize = Math.round(13 * devicePixelRatio);
+        ctx.font = `600 ${fontSize}px ui-monospace, Consolas, monospace`;
+        for (const drop of rainDrops) {
+          for (let k = 0; k < drop.len; k++) {
+            const cy = drop.y - k * fontSize * 1.15;
+            if (cy < -fontSize || cy > canvas.height + fontSize) continue;
+            const alpha = (1 - k / drop.len) * (matrixTheme ? 0.34 : 0.16);
+            ctx.fillStyle = k === 0
+              ? (matrixTheme ? "rgba(185, 255, 202, 0.55)" : "rgba(94, 234, 212, 0.45)")
+              : (matrixTheme ? `rgba(0, 255, 65, ${alpha.toFixed(2)})` : `rgba(25, 211, 197, ${alpha.toFixed(2)})`);
+            const ch = glyphs[(Math.floor(drop.y / 18) + k) % glyphs.length];
+            ctx.fillText(ch, drop.x, cy);
+          }
+          drop.y += drop.speed;
+          if (drop.y - drop.len * fontSize * 1.15 > canvas.height) {
+            drop.y = -Math.random() * 120;
+          }
+        }
+
+        // Subtle perspective coordinate grid under the city
+        ctx.strokeStyle = matrixTheme ? "rgba(0, 255, 65, 0.12)" : "rgba(25, 211, 197, 0.10)";
+        ctx.lineWidth = 1;
+        for (let gx = -32; gx <= 32; gx += 4) {
+          const a = project(gx, 0, -10);
+          const b = project(gx, 0, 10);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+        for (let gz = -10; gz <= 10; gz += 2) {
+          const a = project(-32, 0, gz);
+          const b = project(32, 0, gz);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+      }
+
       function draw() {
         if (autoOrbit && !dragging) yaw += 0.0028;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawBackground();
 
         const projected = buildings.map(b => {
-          const base = project(b.col * 1.15, 0, b.row * 1.15);
-          return { b, depth: base.depth };
+          const center = project(b.col * 1.15, b.h * 0.45, b.row * 1.15);
+          return { b, depth: center.depth };
         }).sort((a, b) => b.depth - a.depth);
 
         let hoveredItem = null;
         for (const { b } of projected) {
-          const x = b.col * 1.15, z = b.row * 1.15, s = 0.44, h = b.h;
+          const x = b.col * 1.15, z = b.row * 1.15, s = 0.46, h = b.h;
           const p = [
             project(x - s, 0, z - s), project(x + s, 0, z - s), project(x + s, 0, z + s), project(x - s, 0, z + s),
             project(x - s, h, z - s), project(x + s, h, z - s), project(x + s, h, z + s), project(x - s, h, z + s)
           ];
-          const hit = Math.hypot(mx - p[4].sx, my - p[4].sy) < 12 * devicePixelRatio;
-          if (hit) hoveredItem = { b, sx: p[4].sx / devicePixelRatio, sy: p[4].sy / devicePixelRatio };
+          const topCenterX = (p[4].sx + p[6].sx) * 0.5;
+          const topCenterY = (p[4].sy + p[6].sy) * 0.5;
+          const hit = Math.hypot(mx - topCenterX, my - topCenterY) < 13 * devicePixelRatio;
+          if (hit) hoveredItem = { b, sx: topCenterX / devicePixelRatio, sy: topCenterY / devicePixelRatio };
           const [topC, leftC, rightC] = colors(b.count, b.level, hit);
 
-          const poly = (pts, fill) => {
+          const poly = (pts, fill, glow = false) => {
+            ctx.save();
+            if (glow && b.count > 0) {
+              ctx.shadowColor = matrixTheme ? "#00FF41" : "#19D3C5";
+              ctx.shadowBlur = (b.count > 10 ? 14 : 7) * devicePixelRatio;
+            }
             ctx.beginPath();
             ctx.moveTo(pts[0].sx, pts[0].sy);
             for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
             ctx.closePath();
             ctx.fillStyle = fill;
             ctx.fill();
-            ctx.strokeStyle = b.count > 0 ? "rgba(94,234,212,0.45)" : "rgba(25,211,197,0.12)";
-            ctx.lineWidth = 0.7;
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = b.count > 0
+              ? (matrixTheme ? "rgba(0, 255, 65, 0.55)" : "rgba(94, 234, 212, 0.48)")
+              : (matrixTheme ? "rgba(0, 255, 65, 0.16)" : "rgba(25, 211, 197, 0.14)");
+            ctx.lineWidth = 0.8;
             ctx.stroke();
+            ctx.restore();
           };
-          poly([p[3], p[2], p[6], p[7]], leftC);
-          poly([p[1], p[2], p[6], p[5]], rightC);
-          poly([p[4], p[5], p[6], p[7]], topC);
+
+          // Accurate depth-sorted side faces (draw only faces closer than cube center)
+          const centerDepth = project(x, h * 0.5, z).depth;
+          const sideFaces = [
+            { pts: [p[0], p[1], p[5], p[4]], fill: leftC, d: project(x, h * 0.5, z - s).depth },
+            { pts: [p[3], p[2], p[6], p[7]], fill: leftC, d: project(x, h * 0.5, z + s).depth },
+            { pts: [p[0], p[3], p[7], p[4]], fill: rightC, d: project(x - s, h * 0.5, z).depth },
+            { pts: [p[1], p[2], p[6], p[5]], fill: rightC, d: project(x + s, h * 0.5, z).depth }
+          ].filter(f => f.d < centerDepth).sort((a, b) => b.d - a.d);
+
+          for (const f of sideFaces) poly(f.pts, f.fill, false);
+          poly([p[4], p[5], p[6], p[7]], topC, true);
         }
 
         if (hoveredItem) {
@@ -328,34 +423,52 @@
         my = (e.clientY - rect.top) * devicePixelRatio;
         if (!dragging) return;
         yaw += (e.clientX - lx) * 0.008;
-        pitch = Math.max(0.2, Math.min(1.56, pitch + (e.clientY - ly) * 0.006));
+        pitch = Math.max(0.2, Math.min(1.57, pitch + (e.clientY - ly) * 0.006));
         lx = e.clientX; ly = e.clientY;
       });
       canvas.addEventListener("wheel", e => {
         e.preventDefault();
-        zoom = Math.max(0.55, Math.min(2.2, zoom - e.deltaY * 0.001));
+        zoom = Math.max(0.55, Math.min(2.4, zoom - e.deltaY * 0.001));
       }, { passive: false });
 
       const toggleBtn = document.getElementById("toggleAuto");
-      const isoBtn = document.getElementById("isoView");
       const topBtn = document.getElementById("topView");
+      const nadirBtn = document.getElementById("nadirView");
+      const isoBtn = document.getElementById("isoView");
+      const themeBtn = document.getElementById("themeBtn");
+
       function setOrbit(on) {
         autoOrbit = on;
         toggleBtn.textContent = `Auto-Orbit: ${autoOrbit ? "ON" : "OFF"}`;
         toggleBtn.classList.toggle("active", autoOrbit);
       }
+      function setActivePreset(btn) {
+        [topBtn, nadirBtn, isoBtn].forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+
       toggleBtn.onclick = () => setOrbit(!autoOrbit);
-      isoBtn.onclick = () => {
-        yaw = -0.68; pitch = 0.58; zoom = 1.05;
-        isoBtn.classList.add("active"); topBtn.classList.remove("active");
-        setOrbit(true);
-      };
       topBtn.onclick = () => {
-        yaw = 0.0; pitch = 1.54; zoom = 0.92;
-        topBtn.classList.add("active"); isoBtn.classList.remove("active");
+        yaw = 0.0; pitch = 1.26; zoom = 1.38;
+        setActivePreset(topBtn);
         setOrbit(false);
       };
-      document.getElementById("resetCam").onclick = () => isoBtn.onclick();
+      nadirBtn.onclick = () => {
+        yaw = 0.0; pitch = 1.56; zoom = 1.42;
+        setActivePreset(nadirBtn);
+        setOrbit(false);
+      };
+      isoBtn.onclick = () => {
+        yaw = -0.62; pitch = 0.62; zoom = 1.25;
+        setActivePreset(isoBtn);
+        setOrbit(true);
+      };
+      themeBtn.onclick = () => {
+        matrixTheme = !matrixTheme;
+        themeBtn.textContent = `Theme: ${matrixTheme ? "Matrix" : "Cyber Teal"}`;
+        themeBtn.classList.toggle("active", matrixTheme);
+      };
+      document.getElementById("resetCam").onclick = () => topBtn.onclick();
       draw();
     }
 
