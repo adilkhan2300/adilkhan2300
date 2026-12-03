@@ -141,6 +141,8 @@
         <h2>The City I Built This Year</h2>
       </div>
       <div class="city-controls mono">
+        <button id="isoView" class="ctrl-btn active">Isometric View</button>
+        <button id="topView" class="ctrl-btn">Top View</button>
         <button id="toggleAuto" class="ctrl-btn active">Auto-Orbit: ON</button>
         <button id="resetCam" class="ctrl-btn">Reset Camera</button>
       </div>
@@ -326,7 +328,7 @@
         my = (e.clientY - rect.top) * devicePixelRatio;
         if (!dragging) return;
         yaw += (e.clientX - lx) * 0.008;
-        pitch = Math.max(0.2, Math.min(1.25, pitch + (e.clientY - ly) * 0.006));
+        pitch = Math.max(0.2, Math.min(1.56, pitch + (e.clientY - ly) * 0.006));
         lx = e.clientX; ly = e.clientY;
       });
       canvas.addEventListener("wheel", e => {
@@ -335,12 +337,25 @@
       }, { passive: false });
 
       const toggleBtn = document.getElementById("toggleAuto");
-      toggleBtn.onclick = () => {
-        autoOrbit = !autoOrbit;
+      const isoBtn = document.getElementById("isoView");
+      const topBtn = document.getElementById("topView");
+      function setOrbit(on) {
+        autoOrbit = on;
         toggleBtn.textContent = `Auto-Orbit: ${autoOrbit ? "ON" : "OFF"}`;
         toggleBtn.classList.toggle("active", autoOrbit);
+      }
+      toggleBtn.onclick = () => setOrbit(!autoOrbit);
+      isoBtn.onclick = () => {
+        yaw = -0.68; pitch = 0.58; zoom = 1.05;
+        isoBtn.classList.add("active"); topBtn.classList.remove("active");
+        setOrbit(true);
       };
-      document.getElementById("resetCam").onclick = () => { yaw = -0.68; pitch = 0.58; zoom = 1.05; };
+      topBtn.onclick = () => {
+        yaw = 0.0; pitch = 1.54; zoom = 0.92;
+        topBtn.classList.add("active"); isoBtn.classList.remove("active");
+        setOrbit(false);
+      };
+      document.getElementById("resetCam").onclick = () => isoBtn.onclick();
       draw();
     }
 

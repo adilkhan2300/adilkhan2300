@@ -33,9 +33,15 @@
   <img src="assets/stats/contribution-city-3d.svg" alt="The City I Built This Year — 3D Isometric GitHub Contribution Skyline" width="100%" />
 </a>
 
+<br/>
+
+<a href="https://adilkhan2300.github.io/adilkhan2300/">
+  <img src="assets/stats/contribution-city-topview.svg" alt="City Top View — Aerial Orthogonal District Grid" width="100%" />
+</a>
+
 <sub>
-  <code>ISOMETRIC_VIEW // CUBE HEIGHT = DAILY COMMIT INTENSITY</code> ·
-  Want full 360° camera rotation &amp; interactive tower inspection?
+  <code>ISOMETRIC_3D + AERIAL_TOP_VIEW // CUBE HEIGHT = DAILY COMMIT INTENSITY</code> ·
+  Want full 360° camera rotation, Top View toggle &amp; interactive tower inspection?
   <a href="https://adilkhan2300.github.io/adilkhan2300/"><strong>Explore the Interactive 3D WebGL City →</strong></a>
 </sub>
 

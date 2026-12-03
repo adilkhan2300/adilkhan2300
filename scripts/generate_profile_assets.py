@@ -577,6 +577,118 @@ def generate_contribution_city(contrib: dict[str, Any]) -> str:
 </svg>"""
 
 
+def generate_contribution_city_topview(contrib: dict[str, Any]) -> str:
+    """Build an aerial top-down architectural blueprint view of the 3D contribution city."""
+    weeks = contrib["weeks"]
+    daily = contrib["daily"]
+    max_count = max((d["count"] for d in daily), default=1)
+    busiest = contrib["busiest"]
+
+    start_x, start_y = 92.0, 108.0
+    step = 20.0
+    size = 15.0
+
+    # Month markers from the first non-empty day of each week
+    month_labels: list[str] = []
+    last_month = ""
+    for col, week in enumerate(weeks):
+        first_valid = next((d["date"] for d in week if d.get("date")), "")
+        if not first_valid:
+            continue
+        m_abbr = dt.date.fromisoformat(first_valid).strftime("%b").upper()
+        if m_abbr != last_month:
+            last_month = m_abbr
+            mx = start_x + col * step
+            month_labels.append(
+                f'<text x="{mx:.1f}" y="{start_y - 12:.1f}" font-family="{FONT_MONO}" font-size="10.5" fill="#8AB5B0">{m_abbr}</text>'
+            )
+
+    day_labels = [(1, "MON"), (3, "WED"), (5, "FRI")]
+    row_labels = [
+        f'<text x="76" y="{start_y + r * step + 11.5:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="#8AB5B0">{lbl}</text>'
+        for r, lbl in day_labels
+    ]
+
+    blocks_svg: list[str] = []
+    peak_center: tuple[float, float] | None = None
+
+    for col, week in enumerate(weeks):
+        for row, day in enumerate(week):
+            if day["level"] == -1:
+                continue
+            cnt = day["count"]
+            lvl = day["level"]
+            bx = start_x + col * step
+            by = start_y + row * step
+            top_c, left_c, right_c, stroke_c = _cube_colors(cnt, lvl)
+
+            if cnt <= 0:
+                blocks_svg.append(
+                    f'<rect x="{bx:.1f}" y="{by:.1f}" width="{size}" height="{size}" rx="3" '
+                    f'fill="#0D2020" stroke="#153938" stroke-width="0.7"/>'
+                )
+            else:
+                norm = math.log1p(cnt) / math.log1p(max(max_count, 1))
+                elev = 2.0 + norm * 7.5
+                rx = bx - elev * 0.55
+                ry = by - elev * 0.55
+                # Cast architectural elevation shadow & side extrusion
+                blocks_svg.append(
+                    f'<g>'
+                    f'<rect x="{bx + 1.5:.1f}" y="{by + 1.5:.1f}" width="{size}" height="{size}" rx="3" fill="#04090A" fill-opacity="0.8"/>'
+                    f'<rect x="{bx:.1f}" y="{by:.1f}" width="{size}" height="{size}" rx="3" fill="{right_c}" stroke="{left_c}" stroke-width="0.6"/>'
+                    f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{size}" height="{size}" rx="3" fill="{top_c}" stroke="{stroke_c}" stroke-width="1"/>'
+                    f'<rect x="{rx + 3.5:.1f}" y="{ry + 3.5:.1f}" width="{size - 7:.1f}" height="{size - 7:.1f}" rx="1.5" fill="none" stroke="#0B1011" stroke-opacity="0.35" stroke-width="0.8"/>'
+                    f'</g>'
+                )
+                if day["date"] == busiest["date"]:
+                    peak_center = (rx + size / 2.0, ry + size / 2.0)
+
+    radar_svg = ""
+    if peak_center:
+        px, py = peak_center
+        radar_svg = f"""
+  <g>
+    <circle cx="{px:.1f}" cy="{py:.1f}" r="14" fill="none" stroke="#A78BFA" stroke-width="1.6">
+      <animate attributeName="r" values="9;22;9" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.95;0.15;0.95" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="#E5F7F5" filter="url(#neonGlow)"/>
+    <rect x="{min(px + 18, 960):.1f}" y="{max(py - 28, 86):.1f}" width="186" height="26" rx="7" fill="#0B1B1B" stroke="#8B5CF6" stroke-width="1.2"/>
+    <text x="{min(px + 28, 970):.1f}" y="{max(py - 11, 103):.1f}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="#E5F7F5">PEAK: {busiest['count']} · {busiest['date']}</text>
+  </g>"""
+
+    grid_w = len(weeks) * step
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="304" viewBox="0 0 1200 304" role="img" aria-label="Aerial Top View of GitHub Contribution City">
+  {common_defs()}
+  <linearGradient id="scanSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#19D3C5" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#19D3C5" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#19D3C5" stop-opacity="0"/>
+  </linearGradient>
+
+  <rect width="1200" height="304" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1200" height="304" rx="20" fill="url(#cyberGrid)"/>
+  <rect x="14" y="14" width="1172" height="276" rx="16" fill="url(#cardGrad)" fill-opacity="0.72" stroke="#1A4D4A" stroke-width="1.4"/>
+  {hud_corners(14, 14, 1172, 276, "#8B5CF6", 16)}
+
+  <text x="40" y="46" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="2" fill="#8B5CF6">AERIAL_TOP_VIEW // ORTHOGONAL ROOFTOP BLUEPRINT (90° NADIR)</text>
+  <text x="40" y="72" font-family="{FONT_SANS}" font-size="22" font-weight="800" fill="#E5F7F5">City Top View — District Grid</text>
+  <text x="1160" y="64" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="#8AB5B0">{len(weeks)} WEEKS × 7 DAYS · TOTAL: {contrib['total']} · ACTIVE: {contrib['active_days']}d</text>
+
+  <rect x="{start_x - 10:.1f}" y="{start_y - 6:.1f}" width="{grid_w + 16:.1f}" height="{7 * step + 8:.1f}" rx="10" fill="#071314" stroke="#164240" stroke-width="1"/>
+  {"".join(month_labels)}
+  {"".join(row_labels)}
+  {"".join(blocks_svg)}
+
+  <!-- Subtle Radar Scan Sweep -->
+  <rect x="{start_x:.1f}" y="{start_y - 4:.1f}" width="64" height="{7 * step + 4:.1f}" fill="url(#scanSweep)">
+    <animate attributeName="x" values="{start_x:.1f};{start_x + grid_w - 64:.1f};{start_x:.1f}" dur="9s" repeatCount="indefinite"/>
+  </rect>
+  {radar_svg}
+</svg>"""
+
+
 def generate_profile_signal(user: dict[str, Any], repos: list[dict[str, Any]], contrib: dict[str, Any]) -> str:
     """Build 4-card live GitHub statistics dashboard ('Profile Signal')."""
     total_stars = sum(r.get("stargazers_count", 0) for r in repos)
@@ -800,7 +912,29 @@ def generate_connect_card(title: str, handle: str, subtitle: str, accent: str, b
 
 
 def main() -> None:
-    """Fetch live GitHub data and regenerate all SVG assets."""
+    """Fetch live GitHub data (or read local snapshot) and regenerate all SVG assets."""
+    import sys
+
+    snapshot_path = ROOT / "assets" / "stats" / "profile-data.json"
+    if "--from-snapshot" in sys.argv and snapshot_path.exists():
+        snap = json.loads(snapshot_path.read_text(encoding="utf-8"))
+        contrib_daily = snap["contributions"]["daily"]
+        first_dt = dt.date.fromisoformat(contrib_daily[0]["date"])
+        pad_start = (first_dt.weekday() + 1) % 7
+        padded = ([{"date": "", "count": 0, "level": -1}] * pad_start) + contrib_daily
+        contrib = {
+            **snap["contributions"],
+            "weeks": [padded[i : i + 7] for i in range(0, len(padded), 7)],
+        }
+        (ROOT / "assets" / "stats" / "contribution-city-3d.svg").write_text(
+            generate_contribution_city(contrib), encoding="utf-8"
+        )
+        (ROOT / "assets" / "stats" / "contribution-city-topview.svg").write_text(
+            generate_contribution_city_topview(contrib), encoding="utf-8"
+        )
+        print("Regenerated 3D + Top-View city SVGs from local snapshot.")
+        return
+
     user = fetch_json(f"https://api.github.com/users/{USERNAME}")
     repos = fetch_json(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=updated")
     events = fetch_json(f"https://api.github.com/users/{USERNAME}/events/public?per_page=30")
@@ -819,6 +953,9 @@ def main() -> None:
     )
     (ROOT / "assets" / "stats" / "contribution-city-3d.svg").write_text(
         generate_contribution_city(contrib), encoding="utf-8"
+    )
+    (ROOT / "assets" / "stats" / "contribution-city-topview.svg").write_text(
+        generate_contribution_city_topview(contrib), encoding="utf-8"
     )
     (ROOT / "assets" / "stats" / "profile-signal.svg").write_text(
         generate_profile_signal(user, repos, contrib), encoding="utf-8"
