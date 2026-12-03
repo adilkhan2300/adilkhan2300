@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adil Khan (@adilkhan2300) — 3D Cyber Developer HUD</title>
+  <style>
+    :root {
+      --bg: #0B1011;
+      --card: rgba(16, 43, 42, 0.56);
+      --primary: #19D3C5;
+      --secondary: #0F766E;
+      --accent: #8B5CF6;
+      --text: #E5F7F5;
+      --muted: #8AB5B0;
+      --border: rgba(25, 211, 197, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 15% 15%, rgba(25,211,197,0.12), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(139,92,246,0.14), transparent 42%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 0 36px rgba(25, 211, 197, 0.08);
+    }
+    header.hero {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .avatar-ring {
+      width: 116px; height: 116px; border-radius: 50%; padding: 4px;
+      background: conic-gradient(from 0deg, var(--primary), var(--accent), var(--primary));
+      box-shadow: 0 0 26px rgba(25,211,197,0.4);
+    }
+    .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: var(--bg); }
+    h1 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; }
+    .headline { color: #5EEAD4; font-weight: 600; margin: 6px 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      padding: 5px 11px; border-radius: 8px; font-size: 0.78rem;
+      background: rgba(11, 16, 17, 0.75); border: 1px solid rgba(25,211,197,0.4);
+    }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      text-decoration: none; color: var(--text); font-size: 0.85rem; font-weight: 700;
+      padding: 10px 16px; border-radius: 10px; text-align: center;
+      border: 1px solid var(--primary); background: rgba(25, 211, 197, 0.12);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 18px rgba(25,211,197,0.35); }
+    .btn.violet { border-color: var(--accent); background: rgba(139, 92, 246, 0.16); }
+
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin: 28px 0 14px; flex-wrap: wrap; gap: 10px; }
+    .eyebrow { color: var(--primary); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    h2 { font-size: 1.55rem; font-weight: 800; }
+
+    .city-panel { padding: 18px; position: relative; }
+    .city-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ctrl-btn {
+      cursor: pointer; color: var(--text); background: #0B1B1B;
+      border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 0.78rem;
+    }
+    .ctrl-btn.active { border-color: var(--primary); color: var(--primary); }
+    canvas#cityCanvas { width: 100%; height: 440px; display: block; border-radius: 12px; cursor: grab; background: rgba(7, 11, 12, 0.75); }
+    canvas#cityCanvas:active { cursor: grabbing; }
+    #tooltip {
+      position: absolute; pointer-events: none; display: none;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.78rem;
+      background: rgba(11, 16, 17, 0.94); border: 1px solid var(--accent);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .stat-card { padding: 18px; border-left: 4px solid var(--primary); }
+    .stat-card .label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; }
+    .stat-card .val { font-size: 2rem; font-weight: 800; margin: 4px 0; }
+    .stat-card .sub { font-size: 0.78rem; color: #5EEAD4; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .proj-card { padding: 20px; text-decoration: none; color: inherit; transition: transform 0.2s, border-color 0.2s; display: block; }
+    .proj-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .proj-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .proj-title { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    .proj-desc { font-size: 0.88rem; color: #CBE7E4; margin-bottom: 12px; }
+
+    @media (max-width: 780px) {
+      header.hero { grid-template-columns: 1fr; text-align: center; }
+      .avatar-ring { margin: 0 auto; }
+      .badges { justify-content: center; }
+      .actions { flex-direction: row; justify-content: center; }
+      canvas#cityCanvas { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero glass">
+      <div class="avatar-ring">
+        <img src="https://avatars.githubusercontent.com/u/99200067?s=240" alt="Adil Khan" />
+      </div>
+      <div>
+        <div class="eyebrow mono">IDENTITY_MATRIX // @adilkhan2300</div>
+        <h1>Adil Khan</h1>
+        <p class="headline">Student | Aspiring Business Analyst | UI/UX Designer | Python &amp; MySQL Learner</p>
+        <p style="color: var(--muted); font-size: 0.94rem;">Exploring AI &amp; Data Analytics — building decision-intelligence dashboards, multi-agent workflows, and futuristic interfaces.</p>
+        <div class="badges mono">
+          <span class="badge">Python</span>
+          <span class="badge">HTML</span>
+          <span class="badge">CSS</span>
+          <span class="badge">JavaScript</span>
+          <span class="badge">MySQL</span>
+          <span class="badge">Power BI</span>
+          <span class="badge" style="border-color: var(--accent);">AI &amp; GenAI</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/adilkhan2300" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn violet" href="https://linkedin.com/in/adilkhan2300" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow mono">ISOMETRIC_3D // DRAG TO ORBIT · SCROLL TO ZOOM</div>
+        <h2>The City I Built This Year</h2>
+      </div>
+      <div class="city-controls mono">
+        <button id="toggleAuto" class="ctrl-btn active">Auto-Orbit: ON</button>
+        <button id="resetCam" class="ctrl-btn">Reset Camera</button>
+      </div>
+    </div>
+
+    <section class="city-panel glass">
+      <canvas id="cityCanvas"></canvas>
+      <div id="tooltip" class="mono"></div>
+      <div class="grid-4" id="cityKpis"></div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow mono">TELEMETRY_MATRIX // LIVE GITHUB STATS</div>
+        <h2>Profile Signal</h2>
+      </div>
+    </div>
+    <section class="grid-4" id="signalCards"></section>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow mono">PROJECTS.LIST // ./projects.sh --all</div>
+        <h2>Landmarks</h2>
+      </div>
+    </div>
+    <section class="grid-2" id="landmarksGrid"></section>
+  </div>
+
+  <script>
+    const RAW_JSON = "https://raw.githubusercontent.com/adilkhan2300/adilkhan2300/main/assets/stats/profile-data.json";
+    async function loadData() {
+      for (const url of ["./profile-data.json", "../assets/stats/profile-data.json", RAW_JSON]) {
+        try {
+          const r = await fetch(url);
+          if (r.ok) return await r.json();
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function renderUI(data) {
+      if (!data) return;
+      const c = data.contributions;
+      const u = data.user;
+
+      document.getElementById("cityKpis").innerHTML = [
+        ["TOTAL CONTRIBUTIONS", c.total, "Last 365 days", "#19D3C5"],
+        ["ACTIVE DAYS", c.active_days, "Days with commits", "#5EEAD4"],
+        ["CURRENT STREAK", `${c.current_streak}d`, `Best: ${c.max_streak}d`, "#8B5CF6"],
+        ["BUSIEST DAY", c.busiest.count, `on ${c.busiest.date}`, "#38BDF8"]
+      ].map(([l, v, s, col]) => `
+        <div class="glass stat-card" style="border-left-color:${col}">
+          <div class="label mono">${l}</div>
+          <div class="val">${v}</div>
+          <div class="sub mono" style="color:${col}">${s}</div>
+        </div>`).join("");
+
+      document.getElementById("signalCards").innerHTML = [
+        ["STARS EARNED", u.stars, "Public repositories", "#19D3C5"],
+        ["CONTRIBUTIONS", c.total, "Trailing 12 months", "#8B5CF6"],
+        ["PUBLIC REPOS", u.public_repos, "AI · Analytics · Web", "#10B981"],
+        ["FOLLOWERS", u.followers, "GitHub network", "#38BDF8"]
+      ].map(([l, v, s, col]) => `
+        <div class="glass stat-card" style="border-left-color:${col}">
+          <div class="label mono">${l}</div>
+          <div class="val">${v}</div>
+          <div class="sub mono" style="color:${col}">${s}</div>
+        </div>`).join("");
+
+      document.getElementById("landmarksGrid").innerHTML = data.landmarks.map(p => `
+        <a class="glass proj-card" href="${p.url}" target="_blank" rel="noopener">
+          <div class="proj-top mono">
+            <span>~/landmarks/${p.name}</span>
+            <span style="color:var(--primary)">${p.language} · ★ ${p.stars} · ${p.updated}</span>
+          </div>
+          <div class="proj-title">${p.name}</div>
+          <div class="proj-desc">${p.description}</div>
+          <div class="badges mono">${p.tags.map(t => `<span class="badge">${t}</span>`).join("")}</div>
+        </a>`).join("");
+
+      initCity3D(c.daily);
+    }
+
+    function initCity3D(daily) {
+      const canvas = document.getElementById("cityCanvas");
+      const ctx = canvas.getContext("2d");
+      const tooltip = document.getElementById("tooltip");
+      let yaw = -0.68, pitch = 0.58, zoom = 1.05, autoOrbit = true;
+      let dragging = false, lx = 0, ly = 0, mx = -999, my = -999;
+
+      const maxCount = Math.max(...daily.map(d => d.count), 1);
+      const buildings = daily.map((d, idx) => {
+        const col = Math.floor(idx / 7) - 26;
+        const row = (idx % 7) - 3;
+        const h = d.count <= 0 ? 0.18 : 0.6 + Math.pow(Math.log1p(d.count) / Math.log1p(maxCount), 1.15) * 7.2;
+        return { col, row, h, ...d };
+      });
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * devicePixelRatio;
+        canvas.height = rect.height * devicePixelRatio;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function project(x, y, z) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = x * cy - z * sy;
+        const z1 = x * sy + z * cy;
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+        const scale = (Math.min(canvas.width, canvas.height) * 0.022 * zoom) / (1 + z2 * 0.012);
+        return {
+          sx: canvas.width * 0.5 + x1 * scale,
+          sy: canvas.height * 0.62 - y2 * scale,
+          depth: z2
+        };
+      }
+
+      function colors(count, lvl, hovered) {
+        if (hovered) return ["#E5F7F5", "#8B5CF6", "#19D3C5"];
+        if (count <= 0) return ["#102828", "#0A1919", "#071212"];
+        if (lvl === 1 || count <= 2) return ["#148A80", "#0F766E", "#0A4F4A"];
+        if (lvl === 2 || count <= 5) return ["#19D3C5", "#11998E", "#0D6A63"];
+        if (lvl === 3 || count <= 10) return ["#5EEAD4", "#19D3C5", "#0F766E"];
+        return ["#A78BFA", "#19D3C5", "#0F766E"];
+      }
+
+      function draw() {
+        if (autoOrbit && !dragging) yaw += 0.0028;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const projected = buildings.map(b => {
+          const base = project(b.col * 1.15, 0, b.row * 1.15);
+          return { b, depth: base.depth };
+        }).sort((a, b) => b.depth - a.depth);
+
+        let hoveredItem = null;
+        for (const { b } of projected) {
+          const x = b.col * 1.15, z = b.row * 1.15, s = 0.44, h = b.h;
+          const p = [
+            project(x - s, 0, z - s), project(x + s, 0, z - s), project(x + s, 0, z + s), project(x - s, 0, z + s),
+            project(x - s, h, z - s), project(x + s, h, z - s), project(x + s, h, z + s), project(x - s, h, z + s)
+          ];
+          const hit = Math.hypot(mx - p[4].sx, my - p[4].sy) < 12 * devicePixelRatio;
+          if (hit) hoveredItem = { b, sx: p[4].sx / devicePixelRatio, sy: p[4].sy / devicePixelRatio };
+          const [topC, leftC, rightC] = colors(b.count, b.level, hit);
+
+          const poly = (pts, fill) => {
+            ctx.beginPath();
+            ctx.moveTo(pts[0].sx, pts[0].sy);
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+            ctx.closePath();
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.strokeStyle = b.count > 0 ? "rgba(94,234,212,0.45)" : "rgba(25,211,197,0.12)";
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          };
+          poly([p[3], p[2], p[6], p[7]], leftC);
+          poly([p[1], p[2], p[6], p[5]], rightC);
+          poly([p[4], p[5], p[6], p[7]], topC);
+        }
+
+        if (hoveredItem) {
+          tooltip.style.display = "block";
+          tooltip.style.left = `${Math.min(hoveredItem.sx + 14, canvas.clientWidth - 190)}px`;
+          tooltip.style.top = `${Math.max(hoveredItem.sy - 20, 12)}px`;
+          tooltip.innerHTML = `<strong>${hoveredItem.b.date}</strong><br/>${hoveredItem.b.count} contributions`;
+        } else {
+          tooltip.style.display = "none";
+        }
+        requestAnimationFrame(draw);
+      }
+
+      canvas.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      window.addEventListener("pointermove", e => {
+        const rect = canvas.getBoundingClientRect();
+        mx = (e.clientX - rect.left) * devicePixelRatio;
+        my = (e.clientY - rect.top) * devicePixelRatio;
+        if (!dragging) return;
+        yaw += (e.clientX - lx) * 0.008;
+        pitch = Math.max(0.2, Math.min(1.25, pitch + (e.clientY - ly) * 0.006));
+        lx = e.clientX; ly = e.clientY;
+      });
+      canvas.addEventListener("wheel", e => {
+        e.preventDefault();
+        zoom = Math.max(0.55, Math.min(2.2, zoom - e.deltaY * 0.001));
+      }, { passive: false });
+
+      const toggleBtn = document.getElementById("toggleAuto");
+      toggleBtn.onclick = () => {
+        autoOrbit = !autoOrbit;
+        toggleBtn.textContent = `Auto-Orbit: ${autoOrbit ? "ON" : "OFF"}`;
+        toggleBtn.classList.toggle("active", autoOrbit);
+      };
+      document.getElementById("resetCam").onclick = () => { yaw = -0.68; pitch = 0.58; zoom = 1.05; };
+      draw();
+    }
+
+    loadData().then(renderUI);
+  </script>
+</body>
+</html>
+

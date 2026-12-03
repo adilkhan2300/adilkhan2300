@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="66" viewBox="0 0 1200 66" role="img" aria-label="Animated Terminal Introduction">
+  
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B0C"/>
+      <stop offset="55%" stop-color="#0B1011"/>
+      <stop offset="100%" stop-color="#0D1D1D"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#123130" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0B1B1B" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="neonTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19D3C5"/>
+      <stop offset="50%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5F7F5"/>
+      <stop offset="60%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#19D3C5"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#19D3C5" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#19D3C5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="cyberGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#133836" stroke-width="0.7" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <style>
+    .line1 { animation: type1 12s steps(68, end) infinite; }
+    .line2 { animation: type2 12s steps(68, end) infinite; }
+    .cursor { animation: blink 0.9s step-end infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes type1 {
+      0% { width: 0; opacity: 1; }
+      35% { width: 820px; opacity: 1; }
+      46% { width: 820px; opacity: 1; }
+      50% { width: 0; opacity: 0; }
+      100% { width: 0; opacity: 0; }
+    }
+    @keyframes type2 {
+      0%, 50% { width: 0; opacity: 0; }
+      51% { width: 0; opacity: 1; }
+      85% { width: 820px; opacity: 1; }
+      96% { width: 820px; opacity: 1; }
+      100% { width: 0; opacity: 0; }
+    }
+  </style>
+  <clipPath id="clipL1"><rect class="line1" x="280" y="14" width="820" height="38"/></clipPath>
+  <clipPath id="clipL2"><rect class="line2" x="280" y="14" width="820" height="38"/></clipPath>
+
+  <rect width="1200" height="66" rx="12" fill="#0B1516" stroke="#1A4D4A" stroke-width="1.3"/>
+  <circle cx="24" cy="33" r="5" fill="#19D3C5"/>
+  <circle cx="42" cy="33" r="5" fill="#8B5CF6"/>
+  <circle cx="60" cy="33" r="5" fill="#0F766E"/>
+  <text x="82" y="38" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#19D3C5">adil@cyberdeck:~$</text>
+
+  <g clip-path="url(#clipL1)">
+    <text x="280" y="38" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#E5F7F5">Turning raw datasets into executive insights, AI agents &amp; interactive UX.</text>
+  </g>
+  <g clip-path="url(#clipL2)">
+    <text x="280" y="38" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#5EEAD4">Python · MySQL · Power BI · Streamlit · GenAI · UI/UX Design Systems</text>
+  </g>
+  <rect x="1156" y="23" width="9" height="19" rx="2" fill="#19D3C5" class="cursor"/>
+</svg>

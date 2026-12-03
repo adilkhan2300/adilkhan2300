@@ -1,32 +1,172 @@
-![](https://github.com/adilkhan2300/gif/blob/main/IMG_0178.gif)
+<div align="center">
 
-# 💫 About Me:
-🔭 Working on data analysis and business insights<br>👯 Open to collaborating on analytics & dashboard projects<br>🤝 Seeking help with real-world business case studies<br>🌱 Learning SQL, Excel & Power BI<br>💬 Ask me about data insights & KPI tracking<br>⚡ Turning data into decisions
+<!-- HERO SECTION: DEVELOPER IDENTITY -->
+<a href="https://github.com/adilkhan2300">
+  <img src="assets/banners/hero-identity.svg" alt="Adil Khan — @adilkhan2300 Developer Identity" width="100%" />
+</a>
 
+<br/>
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/@vibesbyadil) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/adilkhan2300) 
+<img src="assets/animations/typing-intro.svg" alt="Cyberpunk Terminal Typing Intro" width="100%" />
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![Adobe Lightroom](https://img.shields.io/badge/Adobe%20Lightroom-31A8FF.svg?style=for-the-badge&logo=Adobe%20Lightroom&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![Dribbble](https://img.shields.io/badge/Dribbble-EA4C89?style=for-the-badge&logo=dribbble&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=for-the-badge&logo=plotly&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Scipy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=for-the-badge&logo=scipy&logoColor=%white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![Power Bi](https://img.shields.io/badge/power_bi-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=adilkhan2300&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=adilkhan2300&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=adilkhan2300&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+<p>
+  <a href="https://github.com/adilkhan2300">
+    <img src="https://img.shields.io/badge/GitHub-@adilkhan2300-0B1011?style=for-the-badge&logo=github&logoColor=19D3C5&labelColor=102B2A" alt="GitHub @adilkhan2300" />
+  </a>
+  <a href="https://linkedin.com/in/adilkhan2300">
+    <img src="https://img.shields.io/badge/LinkedIn-adilkhan2300-0B1011?style=for-the-badge&logo=linkedin&logoColor=8B5CF6&labelColor=102B2A" alt="LinkedIn adilkhan2300" />
+  </a>
+  <a href="https://adilkhan2300.github.io/adilkhan2300/">
+    <img src="https://img.shields.io/badge/3D_Interactive_City-Launch_Web_HUD-0F766E?style=for-the-badge&logo=vercel&logoColor=E5F7F5&labelColor=102B2A" alt="Launch Interactive 3D City" />
+  </a>
+</p>
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=adilkhan2300&theme=radical&no-frame=false&no-bg=false&margin-w=4)
-
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
-
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=adilkhan2300&limit=5&theme=dark&combine_all_yearly_contributions=true)
+</div>
 
 ---
-[![](https://komarev.com/ghpvc/?username=adilkhan2300&icon=2&color=2)](https://visitcount.itsvg.in)
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+## The City I Built This Year
 
+<div align="center">
 
+<a href="https://adilkhan2300.github.io/adilkhan2300/">
+  <img src="assets/stats/contribution-city-3d.svg" alt="The City I Built This Year — 3D Isometric GitHub Contribution Skyline" width="100%" />
+</a>
+
+<sub>
+  <code>ISOMETRIC_VIEW // CUBE HEIGHT = DAILY COMMIT INTENSITY</code> ·
+  Want full 360° camera rotation &amp; interactive tower inspection?
+  <a href="https://adilkhan2300.github.io/adilkhan2300/"><strong>Explore the Interactive 3D WebGL City →</strong></a>
+</sub>
+
+</div>
+
+---
+
+## Profile Signal
+
+<div align="center">
+
+<img src="assets/stats/profile-signal.svg" alt="Profile Signal — Live GitHub Statistics Dashboard" width="100%" />
+
+</div>
+
+---
+
+## Landmarks
+
+```console
+$ cat PROJECTS.LIST
+$ ./projects.sh --all
+```
+
+<div align="center">
+
+<a href="https://github.com/adilkhan2300/Indian-equities-quant-dashboard">
+  <img src="assets/stats/landmark-1.svg" alt="Indian-equities-quant-dashboard" width="49%" />
+</a>
+<a href="https://github.com/adilkhan2300/hireflow-ai">
+  <img src="assets/stats/landmark-2.svg" alt="hireflow-ai" width="49%" />
+</a>
+
+<a href="https://github.com/adilkhan2300/Marketiq-AI">
+  <img src="assets/stats/landmark-3.svg" alt="Marketiq-AI" width="49%" />
+</a>
+<a href="https://github.com/adilkhan2300/DeliverIQ-AI">
+  <img src="assets/stats/landmark-4.svg" alt="DeliverIQ-AI" width="49%" />
+</a>
+
+<a href="https://github.com/adilkhan2300/HR-Nexus-AI">
+  <img src="assets/stats/landmark-5.svg" alt="HR-Nexus-AI" width="49%" />
+</a>
+<a href="https://github.com/adilkhan2300/Plantwatch">
+  <img src="assets/stats/landmark-6.svg" alt="Plantwatch" width="49%" />
+</a>
+
+</div>
+
+<details>
+<summary><code>$ ./projects.sh --expand-more</code> — View more AI &amp; Analytics repositories</summary>
+
+<br/>
+
+| Project | Primary Stack | Focus | Repository |
+| :--- | :--- | :--- | :--- |
+| **StockSense-AI** | Python · Streamlit · Scikit-learn · Statsmodels | Intelligent Inventory Optimization &amp; Demand Planning Platform | [View Repo](https://github.com/adilkhan2300/StockSense-AI) |
+| **ChainGuard-AI** | Python · Streamlit · Scikit-learn · SciPy | Supply Chain Risk Prediction &amp; Resilience Intelligence Platform | [View Repo](https://github.com/adilkhan2300/ChainGuard-AI) |
+| **RevenueLens-AI** | Python · Streamlit · Scikit-learn · Plotly | Marketing-to-Revenue Attribution &amp; Funnel Intelligence Platform | [View Repo](https://github.com/adilkhan2300/RevenueLens-AI) |
+| **execulens-ai** | Python · Streamlit · Statsmodels · OpenAI | Executive Decision Intelligence &amp; Business Performance Insights | [View Repo](https://github.com/adilkhan2300/execulens-ai) |
+| **RETAIL-ANALYTICS** | Python · Streamlit · VADER · Sentiment | Sales Trends &amp; Customer Feedback Sentiment Dashboard | [View Repo](https://github.com/adilkhan2300/RETAIL-ANALYTICS-INSIGHTS-FROM-SALES-RATINGS-AND-CUSTOMER-EMOTIONS) |
+
+</details>
+
+---
+
+## Tech Stack
+
+<div align="center">
+
+**`DATA · ANALYTICS · BI`**<br/>
+![Python](https://img.shields.io/badge/Python-102B2A?style=for-the-badge&logo=python&logoColor=19D3C5)
+![MySQL](https://img.shields.io/badge/MySQL-102B2A?style=for-the-badge&logo=mysql&logoColor=5EEAD4)
+![Power BI](https://img.shields.io/badge/Power_BI-102B2A?style=for-the-badge&logo=powerbi&logoColor=19D3C5)
+![Pandas](https://img.shields.io/badge/Pandas-102B2A?style=for-the-badge&logo=pandas&logoColor=5EEAD4)
+![NumPy](https://img.shields.io/badge/NumPy-102B2A?style=for-the-badge&logo=numpy&logoColor=19D3C5)
+![Plotly](https://img.shields.io/badge/Plotly-102B2A?style=for-the-badge&logo=plotly&logoColor=8B5CF6)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-102B2A?style=for-the-badge&logo=scikitlearn&logoColor=19D3C5)
+
+<br/>
+
+**`AI · GENAI · WEB & UI/UX`**<br/>
+![Streamlit](https://img.shields.io/badge/Streamlit-102B2A?style=for-the-badge&logo=streamlit&logoColor=19D3C5)
+![Google Gemini](https://img.shields.io/badge/AI_%26_GenAI-102B2A?style=for-the-badge&logo=googlegemini&logoColor=8B5CF6)
+![HTML5](https://img.shields.io/badge/HTML5-102B2A?style=for-the-badge&logo=html5&logoColor=19D3C5)
+![CSS3](https://img.shields.io/badge/CSS3-102B2A?style=for-the-badge&logo=css3&logoColor=5EEAD4)
+![JavaScript](https://img.shields.io/badge/JavaScript-102B2A?style=for-the-badge&logo=javascript&logoColor=19D3C5)
+![React](https://img.shields.io/badge/React-102B2A?style=for-the-badge&logo=react&logoColor=5EEAD4)
+![Figma](https://img.shields.io/badge/Figma-102B2A?style=for-the-badge&logo=figma&logoColor=8B5CF6)
+
+</div>
+
+---
+
+## Activity Timeline
+
+<div align="center">
+
+<img src="assets/stats/activity-timeline.svg" alt="Recent GitHub Activity Timeline" width="100%" />
+
+</div>
+
+---
+
+## Developer Journey
+
+<div align="center">
+
+<img src="assets/banners/developer-journey.svg" alt="Developer Journey Timeline — CSE, MBA, Marketing & Data Science/AI, UI/UX, Business Analysis, AI & Automation" width="100%" />
+
+</div>
+
+---
+
+## Connect With Me
+
+<div align="center">
+
+<a href="https://github.com/adilkhan2300">
+  <img src="assets/banners/connect-github.svg" alt="Connect on GitHub" width="49%" />
+</a>
+<a href="https://linkedin.com/in/adilkhan2300">
+  <img src="assets/banners/connect-linkedin.svg" alt="Connect on LinkedIn" width="49%" />
+</a>
+
+<br/>
+<sub>
+  <code>AUTO-SYNCED VIA GITHUB ACTIONS</code> ·
+  <a href="docs/README.md">Automation &amp; Setup Guide</a> ·
+  <a href="docs/index.html">Interactive 3D Portfolio Source</a>
+</sub>
+
+</div>
 

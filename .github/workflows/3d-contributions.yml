@@ -1,0 +1,53 @@
+name: 3D Contribution City Update
+
+on:
+  schedule:
+    # Runs daily at 01:00 UTC
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-3d-contributions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh custom cyberpunk 3D contribution city
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_profile_assets.py
+
+      - name: Generate github-profile-3d-contrib night-view SVG
+        uses: yoshi389111/github-profile-3d-contrib@0.8.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Organize generated 3D asset inside assets/stats
+        run: |
+          if [ -f "profile-3d-contrib/profile-night-view.svg" ]; then
+            cp profile-3d-contrib/profile-night-view.svg assets/stats/github-3d-nightview.svg
+            rm -rf profile-3d-contrib
+          fi
+
+      - name: Commit and push 3D contribution skyline
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats/ docs/profile-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(3d-city): update 3D GitHub contribution skyline"
+            git push
+          else
+            echo "No 3D contribution changes detected."
+          fi
